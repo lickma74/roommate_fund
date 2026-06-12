@@ -227,21 +227,25 @@
     </footer>
 
     <!-- App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
     <script>
-        function renderAccount() {
-            const members = window.store.getMembers();
-            const transactions = window.store.getTransactions();
+        async function renderAccount() {
+            const members = await window.store.getMembers();
+            const transactions = await window.store.getTransactions();
 
             // 1. Render Members List & contribution bars
             const membersList = document.getElementById('members-list');
             membersList.innerHTML = members.map(m => {
                 const pct = m.target > 0 ? Math.min(100, (m.contributed / m.target) * 100) : 0;
+                const avatarHtml = m.avatar 
+                    ? `<img src="${m.avatar}" alt="${m.name}" class="w-8 h-8 rounded-full object-cover">`
+                    : `<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-label-sm font-semibold">${window.utils.getInitials(m.name)}</div>`;
                 return `
                     <div class="flex flex-col gap-xs p-md bg-surface rounded-lg">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-sm">
-                                <img src="${m.avatar}" alt="${m.name}" class="w-8 h-8 rounded-full object-cover">
+                                ${avatarHtml}
                                 <span class="text-body-md font-medium text-on-surface">${m.name}</span>
                             </div>
                             <span class="text-label-sm font-label-sm text-secondary font-semibold">
@@ -258,15 +262,7 @@
             // 2. Spending Calculations
             let totalContribVal = 0;
             let totalExpenseVal = 0;
-
-            const categoryTotals = {
-                groceries: 0,
-                utilities: 0,
-                rent: 0,
-                entertainment: 0,
-                other: 0
-            };
-
+            const categoryTotals = { groceries: 0, utilities: 0, rent: 0, entertainment: 0, other: 0 };
             const memberTotals = {};
             members.forEach(m => { memberTotals[m.id] = 0; });
 
@@ -276,21 +272,11 @@
                     totalContribVal += amt;
                 } else if (tx.type === 'expense') {
                     totalExpenseVal += amt;
-                    
-                    // Category sum
                     const cat = tx.category?.toLowerCase() || 'other';
-                    if (categoryTotals[cat] !== undefined) {
-                        categoryTotals[cat] += amt;
-                    } else {
-                        categoryTotals.other += amt;
-                    }
-
-                    // Member sum
-                    if (memberTotals[tx.purchaser] !== undefined) {
-                        memberTotals[tx.purchaser] += amt;
-                    } else {
-                        memberTotals[tx.purchaser] = amt;
-                    }
+                    if (categoryTotals[cat] !== undefined) categoryTotals[cat] += amt;
+                    else categoryTotals.other += amt;
+                    if (memberTotals[tx.purchaser] !== undefined) memberTotals[tx.purchaser] += amt;
+                    else memberTotals[tx.purchaser] = amt;
                 }
             });
 
@@ -300,14 +286,13 @@
             // 3. Render Category Breakdown
             const catContainer = document.getElementById('category-breakdown');
             const categories = Object.keys(categoryTotals);
-            const maxCategoryVal = Math.max(...Object.values(categoryTotals), 1); // Avoid division by zero
+            const maxCategoryVal = Math.max(...Object.values(categoryTotals), 1);
 
             catContainer.innerHTML = categories.map(cat => {
                 const val = categoryTotals[cat];
                 const pct = (val / maxCategoryVal) * 100;
                 const iconName = window.utils.getCategoryIcon(cat);
                 const capitalize = cat.charAt(0).toUpperCase() + cat.slice(1);
-                
                 return `
                     <div class="space-y-xs">
                         <div class="flex justify-between items-center">
@@ -331,12 +316,14 @@
             memberContainer.innerHTML = members.map(m => {
                 const val = memberTotals[m.id] || 0;
                 const pct = (val / maxMemberVal) * 100;
-                
+                const avatarHtml = m.avatar 
+                    ? `<img src="${m.avatar}" alt="${m.name}" class="w-5 h-5 rounded-full object-cover">`
+                    : `<div class="w-5 h-5 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center text-[10px] font-semibold">${window.utils.getInitials(m.name)}</div>`;
                 return `
                     <div class="space-y-xs">
                         <div class="flex justify-between items-center">
                             <span class="text-label-md font-label-md text-on-surface-variant flex items-center gap-xs">
-                                <img src="${m.avatar}" alt="${m.name}" class="w-5 h-5 rounded-full object-cover">
+                                ${avatarHtml}
                                 ${m.name}
                             </span>
                             <span class="text-body-md font-medium text-on-surface">${window.utils.formatCurrency(val)}</span>
@@ -349,18 +336,18 @@
             }).join('');
         }
 
-        function resetDemoData() {
+        async function resetDemoData() {
             if (confirm('Are you sure you want to reset all dashboard, expense, goals and member contribution records to their default settings?')) {
-                window.store.resetToDefaults();
-                renderAccount();
+                await window.store.resetToDefaults();
+                await renderAccount();
                 alert('Database reset successful!');
                 window.location.reload();
             }
         }
 
         // Initialize Page
-        window.addEventListener('load', renderAccount);
-        window.addEventListener('storage', renderAccount);
+        window.addEventListener('load', () => renderAccount());
+        window.addEventListener('supabase-update', () => renderAccount());
     </script>
 </body>
 </html>

@@ -227,15 +227,16 @@
     </footer>
 
     <!-- App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
     <script>
-        function renderGoals() {
+        async function renderGoals() {
             // Update pool balance display
-            const poolBalance = window.store.getBalance();
+            const poolBalance = await window.store.getBalance();
             document.getElementById('pool-balance').textContent = window.utils.formatCurrency(poolBalance);
 
             // Fetch and render goals
-            const goals = window.store.getGoals();
+            const goals = await window.store.getGoals();
             const grid = document.getElementById('goals-grid');
 
             if (goals.length === 0) {
@@ -245,10 +246,8 @@
 
             grid.innerHTML = goals.map(goal => {
                 const percent = goal.target > 0 ? Math.min(100, (goal.saved / goal.target) * 100) : 0;
-                
-                // Track style (peach-accent container track) and fill (success-green, i.e., secondary/006c49)
                 const isCompleted = percent >= 100;
-                const progressFillColor = isCompleted ? 'bg-secondary' : 'bg-secondary';
+                const progressFillColor = 'bg-secondary';
                 const statusLabel = isCompleted ? 'Goal Reached!' : `${window.utils.formatCurrency(goal.target - goal.saved)} left`;
 
                 return `
@@ -271,7 +270,6 @@
                             <span class="text-label-sm font-label-sm text-secondary font-semibold">${statusLabel}</span>
                         </div>
 
-                        <!-- Progress Bar (Primary Peach track, Success Green fill) -->
                         <div class="w-full bg-primary-container h-2 rounded-full overflow-hidden">
                             <div class="h-full rounded-full transition-all duration-700 ${progressFillColor}" style="width: ${percent}%"></div>
                         </div>
@@ -279,7 +277,7 @@
                         <div class="mt-auto pt-sm flex justify-between items-center">
                             <span class="text-label-sm font-label-sm text-on-surface-variant">${percent.toFixed(0)}% saved</span>
                             ${!isCompleted ? `
-                                <button onclick="openFundGoalModal('${goal.id}', '${goal.title.replace(/'/g, "\\'")}', ${goal.target - goal.saved})" class="text-label-md font-label-md text-primary hover:underline font-semibold flex items-center gap-xs">
+                                <button onclick="openFundGoalModal('${goal.id}', '${goal.title.replace(/'/g, "\\\'")}', ${goal.target - goal.saved})" class="text-label-md font-label-md text-primary hover:underline font-semibold flex items-center gap-xs">
                                     Allocate Funds
                                     <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
                                 </button>
@@ -295,8 +293,8 @@
         }
 
         // Fund Goal Modal handlers
-        function openFundGoalModal(goalId, goalTitle, amountLeft) {
-            const poolBalance = window.store.getBalance();
+        async function openFundGoalModal(goalId, goalTitle, amountLeft) {
+            const poolBalance = await window.store.getBalance();
             const inputAmount = document.getElementById('fund-amount');
             
             document.getElementById('fund-goal-id').value = goalId;
@@ -306,7 +304,6 @@
                 You need <strong class="text-on-surface font-semibold">${window.utils.formatCurrency(amountLeft)}</strong> to finish.
             `;
             
-            // Limit max value of input
             inputAmount.max = Math.min(poolBalance, amountLeft);
             inputAmount.value = Math.min(poolBalance, amountLeft).toFixed(2);
 
@@ -319,38 +316,38 @@
         }
 
         // Handle Fund Goal submission
-        document.getElementById('fund-goal-form').addEventListener('submit', function(e) {
+        document.getElementById('fund-goal-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const goalId = document.getElementById('fund-goal-id').value;
             const amount = document.getElementById('fund-amount').value;
             
-            const success = window.store.allocateFundsToGoal(goalId, amount);
+            const success = await window.store.allocateFundsToGoal(goalId, amount);
             if (success) {
                 closeFundGoalModal();
-                renderGoals();
+                await renderGoals();
             } else {
                 alert('Failed to allocate funds. Check that pool balance is sufficient and goal is not exceeded.');
             }
         });
 
         // Create Goal submission
-        document.getElementById('create-goal-form').addEventListener('submit', function(e) {
+        document.getElementById('create-goal-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const title = document.getElementById('goal-title').value;
             const target = document.getElementById('goal-target').value;
 
-            const success = window.store.addSavingsGoal(title, target);
+            const success = await window.store.addSavingsGoal(title, target);
             if (success) {
                 document.getElementById('create-goal-form').reset();
-                renderGoals();
+                await renderGoals();
             } else {
                 alert('Failed to create goal.');
             }
         });
 
         // Initialize Page
-        window.addEventListener('load', renderGoals);
-        window.addEventListener('storage', renderGoals);
+        window.addEventListener('load', () => renderGoals());
+        window.addEventListener('supabase-update', () => renderGoals());
     </script>
 </body>
 </html>

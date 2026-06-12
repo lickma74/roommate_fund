@@ -238,13 +238,14 @@
     </footer>
 
     <!-- App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="app.js"></script>
     <script>
         let currentFilter = 'all';
 
-        function renderActivity() {
+        async function renderActivity() {
             // Populate select dropdown
-            const members = window.store.getMembers();
+            const members = await window.store.getMembers();
             const purchaserSelect = document.getElementById('purchaser');
             
             // Keep selection if already made
@@ -255,23 +256,18 @@
             }
 
             // Fill monthly contribution input
-            const settings = window.store.getSettings();
+            const settings = await window.store.getSettings();
             document.getElementById('monthly-amount').value = settings.monthlyContributionTarget;
 
             // Render Transaction Ledger
-            const transactions = window.store.getTransactions();
+            const transactions = await window.store.getTransactions();
             const filtered = transactions.filter(tx => {
                 if (currentFilter === 'all') return true;
                 return tx.type === currentFilter;
             });
 
-            // Group transactions by date categories: "Today", "Yesterday", "Older"
-            const groups = {
-                Today: [],
-                Yesterday: [],
-                Older: []
-            };
-
+            // Group transactions by date categories
+            const groups = { Today: [], Yesterday: [], Older: [] };
             const now = new Date();
             const todayStr = now.toDateString();
             const yesterday = new Date(now - 24 * 60 * 60 * 1000);
@@ -280,14 +276,9 @@
             filtered.forEach(tx => {
                 const txDate = new Date(tx.date);
                 const txDateStr = txDate.toDateString();
-                
-                if (txDateStr === todayStr) {
-                    groups.Today.push(tx);
-                } else if (txDateStr === yesterdayStr) {
-                    groups.Yesterday.push(tx);
-                } else {
-                    groups.Older.push(tx);
-                }
+                if (txDateStr === todayStr) groups.Today.push(tx);
+                else if (txDateStr === yesterdayStr) groups.Yesterday.push(tx);
+                else groups.Older.push(tx);
             });
 
             const container = document.getElementById('history-container');
@@ -295,25 +286,17 @@
 
             const renderGroup = (title, items) => {
                 if (items.length === 0) return '';
-                
                 const itemsHtml = items.map(tx => {
                     const amountText = (tx.type === 'expense' ? '-' : '+') + window.utils.formatCurrency(tx.amount);
                     const amountClass = tx.type === 'expense' ? 'text-error font-semibold' : 'text-secondary font-semibold';
                     const iconName = window.utils.getCategoryIcon(tx.category);
                     const iconBgClass = window.utils.getCategoryBgClass(tx.category);
-                    
                     const purchaserObj = members.find(m => m.id === tx.purchaser);
                     const purchaserName = purchaserObj ? purchaserObj.name : 'Unknown';
                     const subtext = tx.type === 'expense' ? `Paid by ${purchaserName}` : `${purchaserName} sent to pool`;
-
-                    // Pill style
                     let pillBg = 'bg-surface-variant text-on-surface-variant';
-                    if (tx.status === 'Settled' || tx.status === 'Goal Allocation') {
-                        pillBg = 'bg-secondary-container/30 text-secondary';
-                    } else if (tx.status === 'Pending') {
-                        pillBg = 'bg-error-container/30 text-error';
-                    }
-
+                    if (tx.status === 'Settled' || tx.status === 'Goal Allocation') pillBg = 'bg-secondary-container/30 text-secondary';
+                    else if (tx.status === 'Pending') pillBg = 'bg-error-container/30 text-error';
                     return `
                         <div class="flex items-center justify-between p-4 bg-surface hover:bg-surface-container-low transition-colors rounded-lg group">
                             <div class="flex items-center gap-4">
@@ -332,13 +315,10 @@
                         </div>
                     `;
                 }).join('');
-
                 return `
                     <div class="pb-2 border-b border-surface-variant last:border-0">
                         <h3 class="text-label-sm font-label-sm text-outline mb-4 uppercase tracking-wider">${title}</h3>
-                        <div class="space-y-4">
-                            ${itemsHtml}
-                        </div>
+                        <div class="space-y-4">${itemsHtml}</div>
                     </div>
                 `;
             };
@@ -350,15 +330,12 @@
             if (filtered.length === 0) {
                 html = '<div class="py-xl text-center text-on-surface-variant">No transactions fit the filter criteria.</div>';
             }
-
             container.innerHTML = html;
         }
 
         // Filtering
         function setFilter(filterType) {
             currentFilter = filterType;
-            
-            // Toggle active classes on buttons
             const btns = ['all', 'expense', 'contribution'];
             btns.forEach(b => {
                 const el = document.getElementById('btn-filter-' + b);
@@ -368,44 +345,43 @@
                     el.className = 'px-4 py-2 rounded-full text-label-sm font-label-sm transition-colors bg-surface hover:bg-surface-container-low text-on-surface-variant';
                 }
             });
-
             renderActivity();
         }
 
         // Add Expense Form Submission
-        document.getElementById('add-expense-form').addEventListener('submit', function(e) {
+        document.getElementById('add-expense-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const title = document.getElementById('title').value;
             const amount = document.getElementById('amount').value;
             const purchaserId = document.getElementById('purchaser').value;
             const category = document.getElementById('category').value;
 
-            const success = window.store.addExpense(title, amount, purchaserId, category);
+            const success = await window.store.addExpense(title, amount, purchaserId, category);
             if (success) {
                 document.getElementById('add-expense-form').reset();
-                renderActivity();
+                await renderActivity();
             } else {
                 alert('Failed to log expense. Check parameters.');
             }
         });
 
         // Settings Form Submission
-        document.getElementById('settings-form').addEventListener('submit', function(e) {
+        document.getElementById('settings-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const amount = document.getElementById('monthly-amount').value;
             
-            const success = window.store.updateContributionSettings(amount);
+            const success = await window.store.updateContributionSettings(amount);
             if (success) {
                 alert('Target contribution updated for all members!');
-                renderActivity();
+                await renderActivity();
             } else {
                 alert('Failed to update target. Check value.');
             }
         });
 
         // Initialize Page
-        window.addEventListener('load', renderActivity);
-        window.addEventListener('storage', renderActivity);
+        window.addEventListener('load', () => renderActivity());
+        window.addEventListener('supabase-update', () => renderActivity());
     </script>
 </body>
 </html>

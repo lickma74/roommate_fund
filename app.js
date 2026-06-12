@@ -1,279 +1,236 @@
-// Kinship Finance - Shared State Engine & LocalStorage Manager
+// Kinship Finance - Supabase-Backed State Engine & Realtime Manager
 
-const DEFAULT_MEMBERS = [
-    { id: 'me', name: 'Me', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80', contributed: 240.50, target: 500.00 },
-    { id: 'alex', name: 'Alex', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80', contributed: 500.00, target: 500.00 },
-    { id: 'sam', name: 'Sam', avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=100&q=80', contributed: 500.00, target: 500.00 },
-    { id: 'alice', name: 'Alice', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80', contributed: 500.00, target: 500.00 },
-    { id: 'bob', name: 'Bob', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80', contributed: 500.00, target: 500.00 }
-];
+const SUPABASE_URL = 'https://fraqdpojjilqujzhbexu.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZyYXFkcG9qamlscXVqemhiZXh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMzUyNDEsImV4cCI6MjA5NjgxMTI0MX0.c-tqEiTqeSgRz4Ejnsix00M_Qk-Kt6fiP9U2x6X8PWE';
 
-const DEFAULT_TRANSACTIONS = [
-    {
-        id: 'tx-1',
-        title: 'Groceries - Whole Foods',
-        amount: 145.20,
-        type: 'expense', // 'expense' or 'contribution'
-        purchaser: 'alex',
-        date: new Date().toISOString(), // Today
-        category: 'groceries',
-        status: 'Split'
-    },
-    {
-        id: 'tx-2',
-        title: 'Alice\'s Contribution',
-        amount: 500.00,
-        type: 'contribution',
-        purchaser: 'alice',
-        date: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(), // Yesterday
-        category: 'contribution',
-        status: 'Settled'
-    },
-    {
-        id: 'tx-3',
-        title: 'Electric Bill',
-        amount: 92.50,
-        type: 'expense',
-        purchaser: 'alex',
-        date: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
-        category: 'utilities',
-        status: 'Auto-Pay'
-    },
-    {
-        id: 'tx-4',
-        title: 'Bob\'s Contribution',
-        amount: 500.00,
-        type: 'contribution',
-        purchaser: 'bob',
-        date: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(), // 4 days ago
-        category: 'contribution',
-        status: 'Settled'
-    },
-    {
-        id: 'tx-5',
-        title: 'Rent Pool Payment',
-        amount: 850.00,
-        type: 'contribution',
-        purchaser: 'sam',
-        date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-        category: 'contribution',
-        status: 'Settled'
-    }
-];
-
-const DEFAULT_GOALS = [
-    { id: 'goal-1', title: 'Living Room TV', target: 600, saved: 320, category: 'electronics' },
-    { id: 'goal-2', title: 'Summer Vacation Fund', target: 3000, saved: 1200, category: 'leisure' },
-    { id: 'goal-3', title: 'New Couch', target: 1200, saved: 850, category: 'furniture' }
-];
-
-const DEFAULT_SETTINGS = {
-    monthlyContributionTarget: 500.00,
-    nextAutoContributionDate: '2026-07-01'
-};
+// Initialize Supabase client (loaded via CDN as global `supabase`)
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 class KinshipFinanceStore {
     constructor() {
-        this.init();
+        this._setupRealtime();
     }
 
-    init() {
-        if (!localStorage.getItem('kinship_initialized')) {
-            this.resetToDefaults();
-        }
+    // ─── Realtime Subscriptions ───────────────────────────────────────
+
+    _setupRealtime() {
+        this._channel = db.channel('kinship-realtime')
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => this._broadcast())
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'transactions' }, () => this._broadcast())
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'goals' }, () => this._broadcast())
+            .on('postgres_changes', { event: '*', schema: 'public', table: 'settings' }, () => this._broadcast())
+            .subscribe((status) => {
+                console.log('[Kinship Realtime]', status);
+            });
     }
 
-    resetToDefaults() {
-        localStorage.setItem('kinship_members', JSON.stringify(DEFAULT_MEMBERS));
-        localStorage.setItem('kinship_transactions', JSON.stringify(DEFAULT_TRANSACTIONS));
-        localStorage.setItem('kinship_goals', JSON.stringify(DEFAULT_GOALS));
-        localStorage.setItem('kinship_settings', JSON.stringify(DEFAULT_SETTINGS));
-        localStorage.setItem('kinship_balance', '1240.50');
-        localStorage.setItem('kinship_initialized', 'true');
+    _broadcast() {
+        // Dispatch a custom event so each page's render function re-fires
+        window.dispatchEvent(new Event('supabase-update'));
     }
 
-    getBalance() {
-        return parseFloat(localStorage.getItem('kinship_balance') || '0.00');
+    // ─── Read Operations ──────────────────────────────────────────────
+
+    async getBalance() {
+        const { data, error } = await db.from('settings').select('balance').eq('id', 1).single();
+        if (error) { console.error('getBalance error:', error); return 0; }
+        return parseFloat(data.balance);
     }
 
-    setBalance(value) {
-        localStorage.setItem('kinship_balance', parseFloat(value).toFixed(2));
+    async getMembers() {
+        const { data, error } = await db.from('members').select('*');
+        if (error) { console.error('getMembers error:', error); return []; }
+        return data.map(m => ({
+            ...m,
+            contributed: parseFloat(m.contributed),
+            target: parseFloat(m.target)
+        }));
     }
 
-    getMembers() {
-        return JSON.parse(localStorage.getItem('kinship_members') || '[]');
+    async getTransactions() {
+        const { data, error } = await db.from('transactions').select('*').order('date', { ascending: false });
+        if (error) { console.error('getTransactions error:', error); return []; }
+        return data.map(tx => ({
+            ...tx,
+            amount: parseFloat(tx.amount)
+        }));
     }
 
-    saveMembers(members) {
-        localStorage.setItem('kinship_members', JSON.stringify(members));
+    async getGoals() {
+        const { data, error } = await db.from('goals').select('*');
+        if (error) { console.error('getGoals error:', error); return []; }
+        return data.map(g => ({
+            ...g,
+            target: parseFloat(g.target),
+            saved: parseFloat(g.saved)
+        }));
     }
 
-    getTransactions() {
-        return JSON.parse(localStorage.getItem('kinship_transactions') || '[]');
+    async getSettings() {
+        const { data, error } = await db.from('settings').select('*').eq('id', 1).single();
+        if (error) { console.error('getSettings error:', error); return {}; }
+        return {
+            monthlyContributionTarget: parseFloat(data.monthly_contribution_target),
+            nextAutoContributionDate: data.next_auto_contribution_date,
+            balance: parseFloat(data.balance)
+        };
     }
 
-    saveTransactions(transactions) {
-        localStorage.setItem('kinship_transactions', JSON.stringify(transactions));
-    }
+    // ─── Write Operations ─────────────────────────────────────────────
 
-    getGoals() {
-        return JSON.parse(localStorage.getItem('kinship_goals') || '[]');
-    }
-
-    saveGoals(goals) {
-        localStorage.setItem('kinship_goals', JSON.stringify(goals));
-    }
-
-    getSettings() {
-        return JSON.parse(localStorage.getItem('kinship_settings') || '{}');
-    }
-
-    saveSettings(settings) {
-        localStorage.setItem('kinship_settings', JSON.stringify(settings));
-    }
-
-    // Business Logic Operations
-    addExpense(title, amount, purchaserId, category = 'groceries') {
+    async addExpense(title, amount, purchaserId, category = 'other') {
         const parsedAmount = parseFloat(amount);
         if (isNaN(parsedAmount) || parsedAmount <= 0) return false;
 
-        const transactions = this.getTransactions();
-        const newTx = {
+        const { error: txError } = await db.from('transactions').insert({
             id: 'tx-' + Date.now(),
             title: title || 'Shared Expense',
             amount: parsedAmount,
             type: 'expense',
             purchaser: purchaserId,
-            date: new Date().toISOString(),
             category: category,
             status: 'Split'
-        };
-
-        transactions.unshift(newTx);
-        this.saveTransactions(transactions);
+        });
+        if (txError) { console.error('addExpense tx error:', txError); return false; }
 
         // Deduct expense from main balance
-        const currentBalance = this.getBalance();
-        this.setBalance(currentBalance - parsedAmount);
+        const currentBalance = await this.getBalance();
+        const { error: balError } = await db.from('settings')
+            .update({ balance: currentBalance - parsedAmount })
+            .eq('id', 1);
+        if (balError) { console.error('addExpense balance error:', balError); return false; }
 
-        // Dispatch storage event manually for same-page updates
-        window.dispatchEvent(new Event('storage'));
         return true;
     }
 
-    addContribution(amount, memberId, title = '') {
+    async addContribution(amount, memberId, title = '') {
         const parsedAmount = parseFloat(amount);
         if (isNaN(parsedAmount) || parsedAmount <= 0) return false;
 
-        const members = this.getMembers();
-        const memberIndex = members.findIndex(m => m.id === memberId);
-        if (memberIndex === -1) return false;
+        const members = await this.getMembers();
+        const member = members.find(m => m.id === memberId);
+        if (!member) return false;
 
         // Create transaction
-        const transactions = this.getTransactions();
-        const memberName = members[memberIndex].name;
-        const newTx = {
+        const { error: txError } = await db.from('transactions').insert({
             id: 'tx-' + Date.now(),
-            title: title || `${memberName}'s Contribution`,
+            title: title || `${member.name}'s Contribution`,
             amount: parsedAmount,
             type: 'contribution',
             purchaser: memberId,
-            date: new Date().toISOString(),
             category: 'contribution',
             status: 'Settled'
-        };
-
-        transactions.unshift(newTx);
-        this.saveTransactions(transactions);
+        });
+        if (txError) { console.error('addContribution tx error:', txError); return false; }
 
         // Update member's contribution progress
-        members[memberIndex].contributed = (members[memberIndex].contributed || 0) + parsedAmount;
-        this.saveMembers(members);
+        const { error: memError } = await db.from('members')
+            .update({ contributed: member.contributed + parsedAmount })
+            .eq('id', memberId);
+        if (memError) { console.error('addContribution member error:', memError); return false; }
 
         // Increase main balance
-        const currentBalance = this.getBalance();
-        this.setBalance(currentBalance + parsedAmount);
+        const currentBalance = await this.getBalance();
+        const { error: balError } = await db.from('settings')
+            .update({ balance: currentBalance + parsedAmount })
+            .eq('id', 1);
+        if (balError) { console.error('addContribution balance error:', balError); return false; }
 
-        window.dispatchEvent(new Event('storage'));
         return true;
     }
 
-    addSavingsGoal(title, targetAmount) {
+    async addSavingsGoal(title, targetAmount) {
         const parsedTarget = parseFloat(targetAmount);
         if (isNaN(parsedTarget) || parsedTarget <= 0 || !title) return false;
 
-        const goals = this.getGoals();
-        const newGoal = {
+        const { error } = await db.from('goals').insert({
             id: 'goal-' + Date.now(),
             title: title,
             target: parsedTarget,
             saved: 0,
             category: 'general'
-        };
+        });
 
-        goals.push(newGoal);
-        this.saveGoals(goals);
-
-        window.dispatchEvent(new Event('storage'));
+        if (error) { console.error('addSavingsGoal error:', error); return false; }
         return true;
     }
 
-    allocateFundsToGoal(goalId, amount) {
+    async allocateFundsToGoal(goalId, amount) {
         const parsedAmount = parseFloat(amount);
-        const currentBalance = this.getBalance();
+        const currentBalance = await this.getBalance();
         if (isNaN(parsedAmount) || parsedAmount <= 0 || parsedAmount > currentBalance) return false;
 
-        const goals = this.getGoals();
-        const goalIndex = goals.findIndex(g => g.id === goalId);
-        if (goalIndex === -1) return false;
+        const goals = await this.getGoals();
+        const goal = goals.find(g => g.id === goalId);
+        if (!goal) return false;
 
-        const goal = goals[goalIndex];
         const needed = goal.target - goal.saved;
         const actualAllocation = Math.min(parsedAmount, needed);
-
         if (actualAllocation <= 0) return false;
 
-        // Update Goal
-        goals[goalIndex].saved += actualAllocation;
-        this.saveGoals(goals);
+        // Update Goal saved amount
+        const { error: goalError } = await db.from('goals')
+            .update({ saved: goal.saved + actualAllocation })
+            .eq('id', goalId);
+        if (goalError) { console.error('allocate goal error:', goalError); return false; }
 
         // Deduct from Balance
-        this.setBalance(currentBalance - actualAllocation);
+        const { error: balError } = await db.from('settings')
+            .update({ balance: currentBalance - actualAllocation })
+            .eq('id', 1);
+        if (balError) { console.error('allocate balance error:', balError); return false; }
 
         // Add a log transaction
-        const transactions = this.getTransactions();
-        transactions.unshift({
+        const { error: txError } = await db.from('transactions').insert({
             id: 'tx-' + Date.now(),
             title: `Funded Goal: ${goal.title}`,
             amount: actualAllocation,
             type: 'expense',
-            purchaser: 'me',
-            date: new Date().toISOString(),
+            purchaser: 'milkoo',
             category: 'savings',
             status: 'Goal Allocation'
         });
-        this.saveTransactions(transactions);
+        if (txError) { console.error('allocate tx error:', txError); }
 
-        window.dispatchEvent(new Event('storage'));
         return true;
     }
 
-    updateContributionSettings(monthlyAmount) {
+    async updateContributionSettings(monthlyAmount) {
         const parsedAmount = parseFloat(monthlyAmount);
         if (isNaN(parsedAmount) || parsedAmount <= 0) return false;
 
-        const settings = this.getSettings();
-        settings.monthlyContributionTarget = parsedAmount;
-        this.saveSettings(settings);
+        const { error: setError } = await db.from('settings')
+            .update({ monthly_contribution_target: parsedAmount })
+            .eq('id', 1);
+        if (setError) { console.error('updateSettings error:', setError); return false; }
 
         // Update target for all members
-        const members = this.getMembers();
-        members.forEach(m => {
-            m.target = parsedAmount;
-        });
-        this.saveMembers(members);
+        const { error: memError } = await db.from('members')
+            .update({ target: parsedAmount });
+        if (memError) { console.error('updateMembers target error:', memError); return false; }
 
-        window.dispatchEvent(new Event('storage'));
+        return true;
+    }
+
+    async resetToDefaults() {
+        // Clear all data and re-seed
+        await db.from('transactions').delete().neq('id', '');
+        await db.from('goals').delete().neq('id', '');
+        await db.from('members').delete().neq('id', '');
+        await db.from('settings').delete().eq('id', 1);
+
+        await db.from('members').insert([
+            { id: 'milkoo', name: 'Milkoo', avatar: null, contributed: 22.00, target: 22.00 },
+            { id: 'sylla', name: 'Sylla', avatar: null, contributed: 22.00, target: 22.00 }
+        ]);
+
+        await db.from('settings').insert({
+            id: 1,
+            monthly_contribution_target: 22.00,
+            next_auto_contribution_date: '2026-07-01',
+            balance: 44.00
+        });
+
         return true;
     }
 }
@@ -281,7 +238,7 @@ class KinshipFinanceStore {
 // Global instance
 window.store = new KinshipFinanceStore();
 
-// Utility helpers for UI rendering
+// Utility helpers for UI rendering (unchanged)
 window.utils = {
     formatCurrency: function(value) {
         return new Intl.NumberFormat('en-US', {
@@ -330,5 +287,10 @@ window.utils = {
             case 'contribution': return 'bg-secondary-container text-on-secondary-container';
             default: return 'bg-surface-container-high text-on-surface-variant';
         }
+    },
+
+    // Generate initials-based avatar fallback
+    getInitials: function(name) {
+        return (name || '?').charAt(0).toUpperCase();
     }
 };
