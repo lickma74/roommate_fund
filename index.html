@@ -146,41 +146,21 @@
             </div>
         </section>
 
-        <!-- Quick Stats Grid -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-md">
-            <!-- Monthly Contribution -->
-            <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow flex flex-col gap-md hover-lift">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-label-md font-label-md text-on-surface-variant flex items-center gap-sm">
-                        <span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">favorite</span>
-                        Monthly Contribution Progress
-                    </span>
-                </div>
-                <div class="text-headline-md font-headline-md text-on-background" id="contribution-ratio">
-                    $0.00 <span class="text-label-md font-label-md text-on-surface-variant font-normal">/ $0.00 total</span>
-                </div>
-                <div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mt-auto">
-                    <div class="bg-secondary h-full rounded-full transition-all duration-500" id="contribution-progress-bar" style="width: 0%"></div>
-                </div>
-                <p class="text-label-sm font-label-sm text-secondary mt-xs" id="contribution-status-msg">Loading status...</p>
+        <!-- Next Auto-Pay -->
+        <section class="bg-surface-container-lowest rounded-xl p-lg soft-shadow flex flex-col gap-md hover-lift">
+            <div class="flex justify-between items-center w-full">
+                <span class="text-label-md font-label-md text-on-surface-variant flex items-center gap-sm">
+                    <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">event</span>
+                    Next Auto contribution
+                </span>
             </div>
-
-            <!-- Next Auto-Pay -->
-            <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow flex flex-col gap-md hover-lift">
-                <div class="flex justify-between items-center w-full">
-                    <span class="text-label-md font-label-md text-on-surface-variant flex items-center gap-sm">
-                        <span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">event</span>
-                        Next Auto contribution
-                    </span>
-                </div>
-                <div class="text-headline-md font-headline-md text-on-background" id="auto-contribution-date">
-                    Loading...
-                </div>
-                <div class="flex flex-col gap-xs mt-auto">
-                    <div class="flex justify-between items-center text-body-md font-body-md text-on-background">
-                        <span class="">Scheduled target</span>
-                        <span id="auto-contribution-amount">$0.00</span>
-                    </div>
+            <div class="text-headline-md font-headline-md text-on-background" id="auto-contribution-date">
+                Loading...
+            </div>
+            <div class="flex flex-col gap-xs mt-auto">
+                <div class="flex justify-between items-center text-body-md font-body-md text-on-background">
+                    <span class="">Scheduled target</span>
+                    <span id="auto-contribution-amount">$0.00</span>
                 </div>
             </div>
         </section>
@@ -262,33 +242,13 @@
             const balance = await window.store.getBalance();
             document.getElementById('balance-display').textContent = window.utils.formatCurrency(balance);
 
-            // 2. Monthly Contribution Goal Progress
+            // 2. Auto-Pay Info
             const members = await window.store.getMembers();
             const settings = await window.store.getSettings();
-            
-            const totalContributed = members.reduce((sum, m) => sum + (m.contributed || 0), 0);
             const totalTarget = members.reduce((sum, m) => sum + (m.target || 0), 0);
-            
-            document.getElementById('contribution-ratio').innerHTML = `
-                ${window.utils.formatCurrency(totalContributed)} 
-                <span class="text-label-md font-label-md text-on-surface-variant font-normal">/ ${window.utils.formatCurrency(totalTarget)} target</span>
-            `;
 
-            const progressPct = totalTarget > 0 ? Math.min(100, (totalContributed / totalTarget) * 100) : 0;
-            document.getElementById('contribution-progress-bar').style.width = progressPct + '%';
-
-            const statusMsgEl = document.getElementById('contribution-status-msg');
-            if (progressPct >= 100) {
-                statusMsgEl.textContent = 'Fully funded for this month!';
-                statusMsgEl.className = 'text-label-sm font-label-sm text-secondary mt-xs';
-            } else {
-                statusMsgEl.textContent = `${progressPct.toFixed(0)}% contribution target reached`;
-                statusMsgEl.className = 'text-label-sm font-label-sm text-primary mt-xs';
-            }
-
-            // 3. Auto-Pay Info
             document.getElementById('auto-contribution-date').textContent = new Date(settings.nextAutoContributionDate + 'T00:00:00').toLocaleDateString([], { month: 'short', day: 'numeric' });
-            document.getElementById('auto-contribution-amount').textContent = window.utils.formatCurrency(settings.monthlyContributionTarget);
+            document.getElementById('auto-contribution-amount').textContent = window.utils.formatCurrency(totalTarget);
 
             // 4. Recent Transactions (last 4 items)
             const transactions = await window.store.getTransactions();
