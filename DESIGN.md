@@ -1,97 +1,97 @@
 ---
-name: Kinship Finance
+name: Keurgui Finance
 colors:
-  surface: '#fef8f7'
-  surface-dim: '#ded9d8'
-  surface-bright: '#fef8f7'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#f8f2f1'
-  surface-container: '#f2edec'
-  surface-container-high: '#ece7e6'
-  surface-container-highest: '#e7e1e0'
-  on-surface: '#1d1b1b'
-  on-surface-variant: '#4e4544'
-  inverse-surface: '#323030'
-  inverse-on-surface: '#f5efef'
-  outline: '#807474'
-  outline-variant: '#d1c3c3'
-  surface-tint: '#685b5b'
-  primary: '#685b5b'
-  on-primary: '#ffffff'
-  primary-container: '#ffedec'
-  on-primary-container: '#776a6a'
-  inverse-primary: '#d3c3c2'
-  secondary: '#006c49'
-  on-secondary: '#ffffff'
-  secondary-container: '#6cf8bb'
-  on-secondary-container: '#00714d'
-  tertiary: '#5a605c'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#edf2ed'
-  on-tertiary-container: '#696e6b'
-  error: '#ba1a1a'
-  on-error: '#ffffff'
-  error-container: '#ffdad6'
-  on-error-container: '#93000a'
-  primary-fixed: '#f0dfde'
-  primary-fixed-dim: '#d3c3c2'
-  on-primary-fixed: '#221919'
-  on-primary-fixed-variant: '#4f4444'
-  secondary-fixed: '#6ffbbe'
-  secondary-fixed-dim: '#4edea3'
-  on-secondary-fixed: '#002113'
-  on-secondary-fixed-variant: '#005236'
-  tertiary-fixed: '#dfe4df'
-  tertiary-fixed-dim: '#c3c8c3'
-  on-tertiary-fixed: '#171d1a'
-  on-tertiary-fixed-variant: '#424845'
-  background: '#fef8f7'
-  on-background: '#1d1b1b'
-  surface-variant: '#e7e1e0'
+  surface: "#fef8f7"
+  surface-dim: "#ded9d8"
+  surface-bright: "#fef8f7"
+  surface-container-lowest: "#ffffff"
+  surface-container-low: "#f8f2f1"
+  surface-container: "#f2edec"
+  surface-container-high: "#ece7e6"
+  surface-container-highest: "#e7e1e0"
+  on-surface: "#1d1b1b"
+  on-surface-variant: "#4e4544"
+  inverse-surface: "#323030"
+  inverse-on-surface: "#f5efef"
+  outline: "#807474"
+  outline-variant: "#d1c3c3"
+  surface-tint: "#685b5b"
+  primary: "#685b5b"
+  on-primary: "#ffffff"
+  primary-container: "#ffedec"
+  on-primary-container: "#776a6a"
+  inverse-primary: "#d3c3c2"
+  secondary: "#006c49"
+  on-secondary: "#ffffff"
+  secondary-container: "#6cf8bb"
+  on-secondary-container: "#00714d"
+  tertiary: "#5a605c"
+  on-tertiary: "#ffffff"
+  tertiary-container: "#edf2ed"
+  on-tertiary-container: "#696e6b"
+  error: "#ba1a1a"
+  on-error: "#ffffff"
+  error-container: "#ffdad6"
+  on-error-container: "#93000a"
+  primary-fixed: "#f0dfde"
+  primary-fixed-dim: "#d3c3c2"
+  on-primary-fixed: "#221919"
+  on-primary-fixed-variant: "#4f4444"
+  secondary-fixed: "#6ffbbe"
+  secondary-fixed-dim: "#4edea3"
+  on-secondary-fixed: "#002113"
+  on-secondary-fixed-variant: "#005236"
+  tertiary-fixed: "#dfe4df"
+  tertiary-fixed-dim: "#c3c8c3"
+  on-tertiary-fixed: "#171d1a"
+  on-tertiary-fixed-variant: "#424845"
+  background: "#fef8f7"
+  on-background: "#1d1b1b"
+  surface-variant: "#e7e1e0"
 typography:
   display:
     fontFamily: Inter
     fontSize: 48px
-    fontWeight: '700'
+    fontWeight: "700"
     lineHeight: 56px
     letterSpacing: -0.02em
   headline-lg:
     fontFamily: Inter
     fontSize: 32px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 40px
     letterSpacing: -0.01em
   headline-lg-mobile:
     fontFamily: Inter
     fontSize: 24px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 32px
     letterSpacing: -0.01em
   headline-md:
     fontFamily: Inter
     fontSize: 24px
-    fontWeight: '600'
+    fontWeight: "600"
     lineHeight: 32px
   body-lg:
     fontFamily: Inter
     fontSize: 18px
-    fontWeight: '400'
+    fontWeight: "400"
     lineHeight: 28px
   body-md:
     fontFamily: Inter
     fontSize: 16px
-    fontWeight: '400'
+    fontWeight: "400"
     lineHeight: 24px
   label-md:
     fontFamily: Inter
     fontSize: 14px
-    fontWeight: '500'
+    fontWeight: "500"
     lineHeight: 20px
     letterSpacing: 0.01em
   label-sm:
     fontFamily: Inter
     fontSize: 12px
-    fontWeight: '500'
+    fontWeight: "500"
     lineHeight: 16px
     letterSpacing: 0.02em
 rounded:
@@ -121,7 +121,7 @@ The design style is **Minimalist** with **Modern Fintech** influences. It priori
 
 ## Colors
 
-The palette is designed to be low-friction and legible. 
+The palette is designed to be low-friction and legible.
 
 - **Primary (Warm Peach):** Used sparingly as a brand accent, for CTA highlights, or to soften the "cold" nature of financial data.
 - **Background & Surface:** The foundation is Pure White (`#FFFFFF`). We use the Surface Light Grey (`#F9FAFB`) to create subtle containment for cards and input regions without the need for harsh lines.
@@ -130,7 +130,7 @@ The palette is designed to be low-friction and legible.
 
 ## Typography
 
-This design system utilizes **Inter** across all levels to ensure a systematic, utilitarian, yet modern feel. 
+This design system utilizes **Inter** across all levels to ensure a systematic, utilitarian, yet modern feel.
 
 - **Headlines:** Use tighter letter-spacing and semi-bold weights to create a strong visual anchor for page titles and section headers.
 - **Body:** Standardized at 16px for optimal readability. Use the `body-lg` variant for introductory text or featured card content.
@@ -138,10 +138,10 @@ This design system utilizes **Inter** across all levels to ensure a systematic, 
 
 ## Layout & Spacing
 
-The layout follows a **Fluid Grid** model with high internal margins to maintain a spacious, "breathable" feel. 
+The layout follows a **Fluid Grid** model with high internal margins to maintain a spacious, "breathable" feel.
 
 - **Desktop:** 12-column grid with 24px gutters. Content is centered with a max-width of 1200px.
-- **Mobile:** 4-column grid with 16px margins. 
+- **Mobile:** 4-column grid with 16px margins.
 - **Spacing Logic:** All spacing is based on a 4px baseline. Use `lg` (24px) for padding inside cards and `xl` (32px) for vertical separation between major page sections.
 
 ## Elevation & Depth

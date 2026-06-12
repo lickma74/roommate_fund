@@ -1,4 +1,4 @@
-// Kinship Finance - Supabase-Backed State Engine & Realtime Manager
+// Keurgui Finance - Supabase-Backed State Engine & Realtime Manager
 
 const SUPABASE_URL = 'https://fraqdpojjilqujzhbexu.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZyYXFkcG9qamlscXVqemhiZXh1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEyMzUyNDEsImV4cCI6MjA5NjgxMTI0MX0.c-tqEiTqeSgRz4Ejnsix00M_Qk-Kt6fiP9U2x6X8PWE';
@@ -6,7 +6,7 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
 // Initialize Supabase client (loaded via CDN as global `supabase`)
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-class KinshipFinanceStore {
+class KeurguiFinanceStore {
     constructor() {
         this._setupRealtime();
     }
@@ -14,13 +14,13 @@ class KinshipFinanceStore {
     // ─── Realtime Subscriptions ───────────────────────────────────────
 
     _setupRealtime() {
-        this._channel = db.channel('kinship-realtime')
+        this._channel = db.channel('Keurgui-realtime')
             .on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => this._broadcast())
             .on('postgres_changes', { event: '*', schema: 'public', table: 'transactions' }, () => this._broadcast())
             .on('postgres_changes', { event: '*', schema: 'public', table: 'goals' }, () => this._broadcast())
             .on('postgres_changes', { event: '*', schema: 'public', table: 'settings' }, () => this._broadcast())
             .subscribe((status) => {
-                console.log('[Kinship Realtime]', status);
+                console.log('[Keurgui Realtime]', status);
             });
     }
 
@@ -236,7 +236,7 @@ class KinshipFinanceStore {
 }
 
 // Global instance
-window.store = new KinshipFinanceStore();
+window.store = new KeurguiFinanceStore();
 
 // Utility helpers for UI rendering (unchanged)
 window.utils = {

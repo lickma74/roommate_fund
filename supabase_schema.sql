@@ -1,4 +1,4 @@
--- Kinship Finance - Supabase Schema
+-- Keurgui Finance - Supabase Schema
 -- Run this in your Supabase SQL Editor (https://supabase.com/dashboard)
 
 -- Members table
