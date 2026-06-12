@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Expense Management - Kinship Finance</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1d1b1b",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#424845",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1d1b1b",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#ffedec",
+                        "surface-container-high": "#ece7e6",
+                        "surface-container": "#f2edec",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#685b5b",
+                        "tertiary-fixed-dim": "#c3c8c3",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e7e1e0",
+                        "surface-container-low": "#f8f2f1",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#006c49",
+                        "surface-variant": "#e7e1e0",
+                        "primary-fixed-dim": "#d3c3c2",
+                        "inverse-on-surface": "#f5efef",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#dfe4df",
+                        "surface": "#fef8f7",
+                        "tertiary-container": "#edf2ed",
+                        "outline": "#807474",
+                        "surface-dim": "#ded9d8",
+                        "primary": "#685b5b",
+                        "on-primary-fixed": "#221919",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed": "#f0dfde",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#696e6b",
+                        "inverse-primary": "#d3c3c2",
+                        "inverse-surface": "#323030",
+                        "on-tertiary-fixed": "#171d1a",
+                        "on-primary-fixed-variant": "#4f4444",
+                        "on-primary-container": "#776a6a",
+                        "outline-variant": "#d1c3c3",
+                        "on-surface-variant": "#4e4544",
+                        "surface-bright": "#fef8f7",
+                        "background": "#fef8f7",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#5a605c",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="theme.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-[80px] pb-[80px] md:pb-0">
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-surface dark:bg-surface-dim flat no-shadows w-full">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-md max-w-[1200px] mx-auto">
+            <div class="flex items-center gap-sm">
+                <span class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-on-surface-variant">Kinship Finance</span>
+            </div>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-lg">
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="index.html">Home</a>
+                <a class="text-primary dark:text-primary-fixed-dim font-bold transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="activity.html">Activity</a>
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="goals.html">Goals</a>
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="account.html">Account</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <button onclick="window.location.href='account.html'" class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest p-sm rounded-full transition-colors opacity-80 duration-150">
+                    <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+        <div class="flex flex-col md:flex-row gap-xl">
+            
+            <!-- Left Column: Actions & Settings -->
+            <div class="w-full md:w-1/3 self-start md:sticky md:top-24 space-y-xl">
+                <!-- Add Expense Card -->
+                <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow hover-scale">
+                    <h2 class="text-headline-md font-headline-md mb-md text-on-surface">Add Expense</h2>
+                    <form id="add-expense-form" class="space-y-md">
+                        <div>
+                            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="title">Title</label>
+                            <input class="w-full bg-surface text-on-surface border-none rounded-lg px-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder-outline" id="title" placeholder="e.g., Weekly Groceries" type="text" required>
+                        </div>
+                        <div>
+                            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="amount">Amount</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-3 text-on-surface-variant text-body-md font-body-md">$</span>
+                                <input class="w-full bg-surface text-on-surface border-none rounded-lg pl-8 pr-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder-outline" id="amount" placeholder="0.00" type="number" step="0.01" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="purchaser">Purchased By</label>
+                            <select class="w-full bg-surface text-on-surface border-none rounded-lg px-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors appearance-none" id="purchaser">
+                                <!-- Options loaded dynamically -->
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="category">Category</label>
+                            <select class="w-full bg-surface text-on-surface border-none rounded-lg px-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors appearance-none" id="category">
+                                <option value="groceries">Groceries</option>
+                                <option value="utilities">Utilities</option>
+                                <option value="rent">Rent</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="pt-sm">
+                            <button class="w-full bg-primary-container text-on-primary-container text-label-md font-label-md py-3 rounded-lg hover:bg-primary hover:text-on-primary transition-colors font-semibold" type="submit">
+                                Add to Shared Tab
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Contribution Settings Card -->
+                <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow hover-scale">
+                    <h2 class="text-headline-md font-headline-md mb-md text-on-surface">Contribution Settings</h2>
+                    <form id="settings-form" class="space-y-md">
+                        <div>
+                            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="monthly-amount">Individual Target Contribution</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-3 text-on-surface-variant text-body-md font-body-md">$</span>
+                                <input class="w-full bg-surface text-on-surface border-none rounded-lg pl-8 pr-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder-outline" id="monthly-amount" placeholder="0.00" type="number" step="1" required>
+                            </div>
+                        </div>
+                        <div class="pt-sm">
+                            <button class="w-full bg-primary-container text-on-primary-container text-label-md font-label-md py-3 rounded-lg hover:bg-primary hover:text-on-primary transition-colors font-semibold" type="submit">
+                                Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Transaction History -->
+            <div class="w-full md:w-2/3">
+                <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-md mb-lg">
+                    <h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">Transaction History</h1>
+                    <div class="flex gap-2 self-start sm:self-auto" id="filter-buttons">
+                        <button onclick="setFilter('all')" id="btn-filter-all" class="px-4 py-2 rounded-full text-label-sm font-label-sm transition-colors bg-secondary-container text-on-secondary-container">All</button>
+                        <button onclick="setFilter('expense')" id="btn-filter-expense" class="px-4 py-2 rounded-full text-label-sm font-label-sm transition-colors bg-surface hover:bg-surface-container-low text-on-surface-variant">Expenses</button>
+                        <button onclick="setFilter('contribution')" id="btn-filter-contribution" class="px-4 py-2 rounded-full text-label-sm font-label-sm transition-colors bg-surface hover:bg-surface-container-low text-on-surface-variant">Contributions</button>
+                    </div>
+                </div>
+                
+                <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow">
+                    <div class="space-y-6" id="history-container">
+                        <!-- History items loaded dynamically -->
+                        <div class="py-xl text-center text-on-surface-variant">Loading transaction history...</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- BottomNavBar (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl pb-6">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="index.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-label-sm font-label-sm mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 scale-95 duration-200" href="activity.html">
+            <span class="material-symbols-outlined filled">account_balance_wallet</span>
+            <span class="text-label-sm font-label-sm mt-1">Activity</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="goals.html">
+            <span class="material-symbols-outlined">savings</span>
+            <span class="text-label-sm font-label-sm mt-1">Goals</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="account.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-label-sm font-label-sm mt-1">Account</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="w-full flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-xl gap-md bg-surface-container-low dark:bg-surface-container-highest mt-auto pb-[100px] md:pb-xl">
+        <span class="text-label-md font-label-md font-bold text-on-surface-variant">© 2026 Kinship Finance</span>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="app.js"></script>
+    <script>
+        let currentFilter = 'all';
+
+        function renderActivity() {
+            // Populate select dropdown
+            const members = window.store.getMembers();
+            const purchaserSelect = document.getElementById('purchaser');
+            
+            // Keep selection if already made
+            const selectedPurchaser = purchaserSelect.value;
+            purchaserSelect.innerHTML = members.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+            if (selectedPurchaser) {
+                purchaserSelect.value = selectedPurchaser;
+            }
+
+            // Fill monthly contribution input
+            const settings = window.store.getSettings();
+            document.getElementById('monthly-amount').value = settings.monthlyContributionTarget;
+
+            // Render Transaction Ledger
+            const transactions = window.store.getTransactions();
+            const filtered = transactions.filter(tx => {
+                if (currentFilter === 'all') return true;
+                return tx.type === currentFilter;
+            });
+
+            // Group transactions by date categories: "Today", "Yesterday", "Older"
+            const groups = {
+                Today: [],
+                Yesterday: [],
+                Older: []
+            };
+
+            const now = new Date();
+            const todayStr = now.toDateString();
+            const yesterday = new Date(now - 24 * 60 * 60 * 1000);
+            const yesterdayStr = yesterday.toDateString();
+
+            filtered.forEach(tx => {
+                const txDate = new Date(tx.date);
+                const txDateStr = txDate.toDateString();
+                
+                if (txDateStr === todayStr) {
+                    groups.Today.push(tx);
+                } else if (txDateStr === yesterdayStr) {
+                    groups.Yesterday.push(tx);
+                } else {
+                    groups.Older.push(tx);
+                }
+            });
+
+            const container = document.getElementById('history-container');
+            let html = '';
+
+            const renderGroup = (title, items) => {
+                if (items.length === 0) return '';
+                
+                const itemsHtml = items.map(tx => {
+                    const amountText = (tx.type === 'expense' ? '-' : '+') + window.utils.formatCurrency(tx.amount);
+                    const amountClass = tx.type === 'expense' ? 'text-error font-semibold' : 'text-secondary font-semibold';
+                    const iconName = window.utils.getCategoryIcon(tx.category);
+                    const iconBgClass = window.utils.getCategoryBgClass(tx.category);
+                    
+                    const purchaserObj = members.find(m => m.id === tx.purchaser);
+                    const purchaserName = purchaserObj ? purchaserObj.name : 'Unknown';
+                    const subtext = tx.type === 'expense' ? `Paid by ${purchaserName}` : `${purchaserName} sent to pool`;
+
+                    // Pill style
+                    let pillBg = 'bg-surface-variant text-on-surface-variant';
+                    if (tx.status === 'Settled' || tx.status === 'Goal Allocation') {
+                        pillBg = 'bg-secondary-container/30 text-secondary';
+                    } else if (tx.status === 'Pending') {
+                        pillBg = 'bg-error-container/30 text-error';
+                    }
+
+                    return `
+                        <div class="flex items-center justify-between p-4 bg-surface hover:bg-surface-container-low transition-colors rounded-lg group">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full ${iconBgClass} flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-[20px]">${iconName}</span>
+                                </div>
+                                <div>
+                                    <p class="text-body-md font-body-md font-medium text-on-surface">${tx.title}</p>
+                                    <p class="text-label-sm font-label-sm text-on-surface-variant">${subtext}</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-body-md font-body-md ${amountClass}">${amountText}</p>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-full ${pillBg} text-[10px] font-medium">${tx.status || 'Split'}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="pb-2 border-b border-surface-variant last:border-0">
+                        <h3 class="text-label-sm font-label-sm text-outline mb-4 uppercase tracking-wider">${title}</h3>
+                        <div class="space-y-4">
+                            ${itemsHtml}
+                        </div>
+                    </div>
+                `;
+            };
+
+            html += renderGroup('Today', groups.Today);
+            html += renderGroup('Yesterday', groups.Yesterday);
+            html += renderGroup('Older Transactions', groups.Older);
+
+            if (filtered.length === 0) {
+                html = '<div class="py-xl text-center text-on-surface-variant">No transactions fit the filter criteria.</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        // Filtering
+        function setFilter(filterType) {
+            currentFilter = filterType;
+            
+            // Toggle active classes on buttons
+            const btns = ['all', 'expense', 'contribution'];
+            btns.forEach(b => {
+                const el = document.getElementById('btn-filter-' + b);
+                if (b === filterType) {
+                    el.className = 'px-4 py-2 rounded-full text-label-sm font-label-sm transition-colors bg-secondary-container text-on-secondary-container';
+                } else {
+                    el.className = 'px-4 py-2 rounded-full text-label-sm font-label-sm transition-colors bg-surface hover:bg-surface-container-low text-on-surface-variant';
+                }
+            });
+
+            renderActivity();
+        }
+
+        // Add Expense Form Submission
+        document.getElementById('add-expense-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('title').value;
+            const amount = document.getElementById('amount').value;
+            const purchaserId = document.getElementById('purchaser').value;
+            const category = document.getElementById('category').value;
+
+            const success = window.store.addExpense(title, amount, purchaserId, category);
+            if (success) {
+                document.getElementById('add-expense-form').reset();
+                renderActivity();
+            } else {
+                alert('Failed to log expense. Check parameters.');
+            }
+        });
+
+        // Settings Form Submission
+        document.getElementById('settings-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const amount = document.getElementById('monthly-amount').value;
+            
+            const success = window.store.updateContributionSettings(amount);
+            if (success) {
+                alert('Target contribution updated for all members!');
+                renderActivity();
+            } else {
+                alert('Failed to update target. Check value.');
+            }
+        });
+
+        // Initialize Page
+        window.addEventListener('load', renderActivity);
+        window.addEventListener('storage', renderActivity);
+    </script>
+</body>
+</html>

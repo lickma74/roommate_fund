@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Household Management - Kinship Finance</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1d1b1b",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#424845",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1d1b1b",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#ffedec",
+                        "surface-container-high": "#ece7e6",
+                        "surface-container": "#f2edec",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#685b5b",
+                        "tertiary-fixed-dim": "#c3c8c3",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e7e1e0",
+                        "surface-container-low": "#f8f2f1",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#006c49",
+                        "surface-variant": "#e7e1e0",
+                        "primary-fixed-dim": "#d3c3c2",
+                        "inverse-on-surface": "#f5efef",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#dfe4df",
+                        "surface": "#fef8f7",
+                        "tertiary-container": "#edf2ed",
+                        "outline": "#807474",
+                        "surface-dim": "#ded9d8",
+                        "primary": "#685b5b",
+                        "on-primary-fixed": "#221919",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed": "#f0dfde",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#696e6b",
+                        "inverse-primary": "#d3c3c2",
+                        "inverse-surface": "#323030",
+                        "on-tertiary-fixed": "#171d1a",
+                        "on-primary-fixed-variant": "#4f4444",
+                        "on-primary-container": "#776a6a",
+                        "outline-variant": "#d1c3c3",
+                        "on-surface-variant": "#4e4544",
+                        "surface-bright": "#fef8f7",
+                        "background": "#fef8f7",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#5a605c",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="theme.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-[80px] pb-[80px] md:pb-0">
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-surface dark:bg-surface-dim flat no-shadows w-full">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-md max-w-[1200px] mx-auto">
+            <div class="flex items-center gap-sm">
+                <span class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-on-surface-variant">Kinship Finance</span>
+            </div>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-lg">
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="index.html">Home</a>
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="activity.html">Activity</a>
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="goals.html">Goals</a>
+                <a class="text-primary dark:text-primary-fixed-dim font-bold transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="account.html">Account</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <button onclick="window.location.href='account.html'" class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest p-sm rounded-full transition-colors opacity-80 duration-150">
+                    <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+        <div class="flex flex-col md:flex-row gap-xl">
+            
+            <!-- Left Column: Household Members -->
+            <div class="w-full md:w-1/3 self-start md:sticky md:top-24 space-y-xl">
+                <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow">
+                    <h2 class="text-headline-md font-headline-md mb-md text-on-surface">Household Members</h2>
+                    
+                    <div class="space-y-md" id="members-list">
+                        <!-- Members list populated dynamically -->
+                        <div class="py-sm text-center text-on-surface-variant">Loading members...</div>
+                    </div>
+
+                    <div class="pt-lg border-t border-surface-variant mt-lg">
+                        <button onclick="resetDemoData()" class="w-full py-3 rounded-lg text-label-md font-label-md border border-error text-error hover:bg-error-container/20 transition-colors font-semibold">
+                            Reset Database to Defaults
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Analytics & Summaries -->
+            <div class="w-full md:w-2/3 space-y-xl">
+                <h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface">Household Analytics</h1>
+                
+                <!-- Financial Summary Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                    <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow hover-scale flex justify-between items-center">
+                        <div>
+                            <span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Total Shared Contributions</span>
+                            <div class="text-headline-md font-headline-md text-secondary font-semibold mt-xs" id="total-contributions">
+                                $0.00
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[20px]">payments</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow hover-scale flex justify-between items-center">
+                        <div>
+                            <span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Total Expenses Logged</span>
+                            <div class="text-headline-md font-headline-md text-error font-semibold mt-xs" id="total-expenses">
+                                $0.00
+                            </div>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[20px]">shopping_cart</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spending by Category & Member Spending -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-xl">
+                    <!-- Category Breakdown -->
+                    <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow">
+                        <h3 class="text-body-lg font-bold text-on-surface mb-lg">Spending by Category</h3>
+                        <div class="space-y-md" id="category-breakdown">
+                            <!-- Category items rendered dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Who Spent What -->
+                    <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow">
+                        <h3 class="text-body-lg font-bold text-on-surface mb-lg">Expenses by Member</h3>
+                        <div class="space-y-md" id="member-spending">
+                            <!-- Member spending items rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- BottomNavBar (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl pb-6">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="index.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-label-sm font-label-sm mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="activity.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="text-label-sm font-label-sm mt-1">Activity</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="goals.html">
+            <span class="material-symbols-outlined">savings</span>
+            <span class="text-label-sm font-label-sm mt-1">Goals</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 scale-95 duration-200" href="account.html">
+            <span class="material-symbols-outlined filled">person</span>
+            <span class="text-label-sm font-label-sm mt-1">Account</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="w-full flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-xl gap-md bg-surface-container-low dark:bg-surface-container-highest mt-auto pb-[100px] md:pb-xl">
+        <span class="text-label-md font-label-md font-bold text-on-surface-variant">© 2026 Kinship Finance</span>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="app.js"></script>
+    <script>
+        function renderAccount() {
+            const members = window.store.getMembers();
+            const transactions = window.store.getTransactions();
+
+            // 1. Render Members List & contribution bars
+            const membersList = document.getElementById('members-list');
+            membersList.innerHTML = members.map(m => {
+                const pct = m.target > 0 ? Math.min(100, (m.contributed / m.target) * 100) : 0;
+                return `
+                    <div class="flex flex-col gap-xs p-md bg-surface rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-sm">
+                                <img src="${m.avatar}" alt="${m.name}" class="w-8 h-8 rounded-full object-cover">
+                                <span class="text-body-md font-medium text-on-surface">${m.name}</span>
+                            </div>
+                            <span class="text-label-sm font-label-sm text-secondary font-semibold">
+                                ${window.utils.formatCurrency(m.contributed)} / ${window.utils.formatCurrency(m.target)}
+                            </span>
+                        </div>
+                        <div class="w-full bg-primary-container h-1.5 rounded-full overflow-hidden mt-xs">
+                            <div class="bg-secondary h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 2. Spending Calculations
+            let totalContribVal = 0;
+            let totalExpenseVal = 0;
+
+            const categoryTotals = {
+                groceries: 0,
+                utilities: 0,
+                rent: 0,
+                entertainment: 0,
+                other: 0
+            };
+
+            const memberTotals = {};
+            members.forEach(m => { memberTotals[m.id] = 0; });
+
+            transactions.forEach(tx => {
+                const amt = parseFloat(tx.amount);
+                if (tx.type === 'contribution') {
+                    totalContribVal += amt;
+                } else if (tx.type === 'expense') {
+                    totalExpenseVal += amt;
+                    
+                    // Category sum
+                    const cat = tx.category?.toLowerCase() || 'other';
+                    if (categoryTotals[cat] !== undefined) {
+                        categoryTotals[cat] += amt;
+                    } else {
+                        categoryTotals.other += amt;
+                    }
+
+                    // Member sum
+                    if (memberTotals[tx.purchaser] !== undefined) {
+                        memberTotals[tx.purchaser] += amt;
+                    } else {
+                        memberTotals[tx.purchaser] = amt;
+                    }
+                }
+            });
+
+            document.getElementById('total-contributions').textContent = window.utils.formatCurrency(totalContribVal);
+            document.getElementById('total-expenses').textContent = window.utils.formatCurrency(totalExpenseVal);
+
+            // 3. Render Category Breakdown
+            const catContainer = document.getElementById('category-breakdown');
+            const categories = Object.keys(categoryTotals);
+            const maxCategoryVal = Math.max(...Object.values(categoryTotals), 1); // Avoid division by zero
+
+            catContainer.innerHTML = categories.map(cat => {
+                const val = categoryTotals[cat];
+                const pct = (val / maxCategoryVal) * 100;
+                const iconName = window.utils.getCategoryIcon(cat);
+                const capitalize = cat.charAt(0).toUpperCase() + cat.slice(1);
+                
+                return `
+                    <div class="space-y-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-label-md font-label-md text-on-surface-variant flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[18px]">${iconName}</span>
+                                ${capitalize}
+                            </span>
+                            <span class="text-body-md font-medium text-on-surface">${window.utils.formatCurrency(val)}</span>
+                        </div>
+                        <div class="w-full bg-surface h-2 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 4. Render Member Spending Breakdown
+            const memberContainer = document.getElementById('member-spending');
+            const maxMemberVal = Math.max(...Object.values(memberTotals), 1);
+
+            memberContainer.innerHTML = members.map(m => {
+                const val = memberTotals[m.id] || 0;
+                const pct = (val / maxMemberVal) * 100;
+                
+                return `
+                    <div class="space-y-xs">
+                        <div class="flex justify-between items-center">
+                            <span class="text-label-md font-label-md text-on-surface-variant flex items-center gap-xs">
+                                <img src="${m.avatar}" alt="${m.name}" class="w-5 h-5 rounded-full object-cover">
+                                ${m.name}
+                            </span>
+                            <span class="text-body-md font-medium text-on-surface">${window.utils.formatCurrency(val)}</span>
+                        </div>
+                        <div class="w-full bg-surface h-2 rounded-full overflow-hidden">
+                            <div class="bg-primary h-full rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function resetDemoData() {
+            if (confirm('Are you sure you want to reset all dashboard, expense, goals and member contribution records to their default settings?')) {
+                window.store.resetToDefaults();
+                renderAccount();
+                alert('Database reset successful!');
+                window.location.reload();
+            }
+        }
+
+        // Initialize Page
+        window.addEventListener('load', renderAccount);
+        window.addEventListener('storage', renderAccount);
+    </script>
+</body>
+</html>

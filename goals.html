@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Savings Goals - Kinship Finance</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-background": "#1d1b1b",
+                        "secondary-container": "#6cf8bb",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#424845",
+                        "error": "#ba1a1a",
+                        "on-surface": "#1d1b1b",
+                        "on-secondary-fixed-variant": "#005236",
+                        "primary-container": "#ffedec",
+                        "surface-container-high": "#ece7e6",
+                        "surface-container": "#f2edec",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#685b5b",
+                        "tertiary-fixed-dim": "#c3c8c3",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e7e1e0",
+                        "surface-container-low": "#f8f2f1",
+                        "secondary-fixed-dim": "#4edea3",
+                        "secondary": "#006c49",
+                        "surface-variant": "#e7e1e0",
+                        "primary-fixed-dim": "#d3c3c2",
+                        "inverse-on-surface": "#f5efef",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#dfe4df",
+                        "surface": "#fef8f7",
+                        "tertiary-container": "#edf2ed",
+                        "outline": "#807474",
+                        "surface-dim": "#ded9d8",
+                        "primary": "#685b5b",
+                        "on-primary-fixed": "#221919",
+                        "on-secondary-container": "#00714d",
+                        "primary-fixed": "#f0dfde",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#696e6b",
+                        "inverse-primary": "#d3c3c2",
+                        "inverse-surface": "#323030",
+                        "on-tertiary-fixed": "#171d1a",
+                        "on-primary-fixed-variant": "#4f4444",
+                        "on-primary-container": "#776a6a",
+                        "outline-variant": "#d1c3c3",
+                        "on-surface-variant": "#4e4544",
+                        "surface-bright": "#fef8f7",
+                        "background": "#fef8f7",
+                        "on-secondary-fixed": "#002113",
+                        "tertiary": "#5a605c",
+                        "on-secondary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "8px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="theme.css" rel="stylesheet">
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pt-[80px] pb-[80px] md:pb-0">
+
+    <!-- TopAppBar -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-surface dark:bg-surface-dim flat no-shadows w-full">
+        <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-md max-w-[1200px] mx-auto">
+            <div class="flex items-center gap-sm">
+                <span class="text-headline-md font-headline-md font-semibold text-on-surface dark:text-on-surface-variant">Kinship Finance</span>
+            </div>
+            <!-- Desktop Nav -->
+            <nav class="hidden md:flex items-center gap-lg">
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="index.html">Home</a>
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="activity.html">Activity</a>
+                <a class="text-primary dark:text-primary-fixed-dim font-bold transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="goals.html">Goals</a>
+                <a class="text-on-surface-variant dark:text-outline-variant transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-md py-sm rounded-lg" href="account.html">Account</a>
+            </nav>
+            <div class="flex items-center gap-md">
+                <button onclick="window.location.href='account.html'" class="text-primary dark:text-primary-fixed-dim hover:bg-surface-container-low dark:hover:bg-surface-container-highest p-sm rounded-full transition-colors opacity-80 duration-150">
+                    <span class="material-symbols-outlined" data-icon="settings">settings</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow w-full max-w-[1200px] mx-auto px-margin-mobile md:px-margin-desktop py-xl">
+        <div class="flex flex-col md:flex-row gap-xl">
+            
+            <!-- Left Column: Actions -->
+            <div class="w-full md:w-1/3 self-start md:sticky md:top-24 space-y-xl">
+                <!-- Create Savings Goal Card -->
+                <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow hover-scale">
+                    <h2 class="text-headline-md font-headline-md mb-md text-on-surface">Create Savings Goal</h2>
+                    <form id="create-goal-form" class="space-y-md">
+                        <div>
+                            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="goal-title">Goal Name</label>
+                            <input class="w-full bg-surface text-on-surface border-none rounded-lg px-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder-outline" id="goal-title" placeholder="e.g., Living Room TV" type="text" required>
+                        </div>
+                        <div>
+                            <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="goal-target">Target Amount</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-3 text-on-surface-variant text-body-md font-body-md">$</span>
+                                <input class="w-full bg-surface text-on-surface border-none rounded-lg pl-8 pr-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder-outline" id="goal-target" placeholder="0.00" type="number" step="1" required>
+                            </div>
+                        </div>
+                        <div class="pt-sm">
+                            <button class="w-full bg-primary-container text-on-primary-container text-label-md font-label-md py-3 rounded-lg hover:bg-primary hover:text-on-primary transition-colors font-semibold" type="submit">
+                                Create New Goal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Main Account Balance Reference -->
+                <div class="bg-primary-container rounded-xl p-lg soft-shadow">
+                    <span class="text-label-sm font-label-sm text-on-primary-container">Available Pool Balance</span>
+                    <div class="text-headline-md font-headline-md text-on-background mt-xs font-semibold" id="pool-balance">
+                        $0.00
+                    </div>
+                    <p class="text-label-sm font-label-sm text-on-primary-container opacity-80 mt-xs">You can allocate funds from this pool directly to any goal.</p>
+                </div>
+            </div>
+
+            <!-- Right Column: Goals Grid -->
+            <div class="w-full md:w-2/3">
+                <h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface mb-lg">Household Savings Goals</h1>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-md" id="goals-grid">
+                    <!-- Dynamic savings goals cards -->
+                    <div class="col-span-2 py-xl text-center text-on-surface-variant">Loading goals...</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Fund Goal Modal -->
+    <div id="fund-goal-modal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-40 backdrop-blur-sm" onclick="closeFundGoalModal()"></div>
+        <div class="bg-surface-container-lowest rounded-xl p-lg w-[90%] max-w-[450px] z-10 ambient-shadow flex flex-col gap-md">
+            <h3 class="text-headline-md font-headline-md text-on-surface">Allocate Funds to Goal</h3>
+            <p id="fund-goal-info" class="text-body-md text-on-surface-variant">Transfer money from shared pool balance to savings.</p>
+            
+            <form id="fund-goal-form" class="space-y-md">
+                <input type="hidden" id="fund-goal-id">
+                <div>
+                    <label class="block text-label-sm font-label-sm text-on-surface-variant mb-xs" for="fund-amount">Amount to Allocate</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-3 text-on-surface-variant text-body-md font-body-md">$</span>
+                        <input class="w-full bg-surface text-on-surface border-none rounded-lg pl-8 pr-4 py-3 text-body-md font-body-md focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest transition-colors placeholder-outline" id="fund-amount" placeholder="0.00" type="number" step="0.01" required>
+                    </div>
+                </div>
+                <div class="pt-sm flex justify-end gap-md">
+                    <button type="button" onclick="closeFundGoalModal()" class="px-md py-sm text-label-md font-label-md text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">Cancel</button>
+                    <button type="submit" class="bg-primary text-on-primary px-lg py-sm rounded-full text-label-md font-label-md hover:opacity-90 transition-opacity">Confirm Allocation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- BottomNavBar (Mobile Only) -->
+    <nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface dark:bg-surface-dim shadow-[0px_-4px_20px_rgba(0,0,0,0.04)] rounded-t-xl pb-6">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="index.html">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-label-sm font-label-sm mt-1">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="activity.html">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="text-label-sm font-label-sm mt-1">Activity</span>
+        </a>
+        <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 scale-95 duration-200" href="goals.html">
+            <span class="material-symbols-outlined filled">savings</span>
+            <span class="text-label-sm font-label-sm mt-1">Goals</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:bg-surface-container-high dark:hover:bg-surface-container-highest px-4 py-1 rounded-full transition-colors" href="account.html">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-label-sm font-label-sm mt-1">Account</span>
+        </a>
+    </nav>
+
+    <!-- Footer -->
+    <footer class="w-full flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop py-xl gap-md bg-surface-container-low dark:bg-surface-container-highest mt-auto pb-[100px] md:pb-xl">
+        <span class="text-label-md font-label-md font-bold text-on-surface-variant">© 2026 Kinship Finance</span>
+    </footer>
+
+    <!-- App Scripts -->
+    <script src="app.js"></script>
+    <script>
+        function renderGoals() {
+            // Update pool balance display
+            const poolBalance = window.store.getBalance();
+            document.getElementById('pool-balance').textContent = window.utils.formatCurrency(poolBalance);
+
+            // Fetch and render goals
+            const goals = window.store.getGoals();
+            const grid = document.getElementById('goals-grid');
+
+            if (goals.length === 0) {
+                grid.innerHTML = '<div class="col-span-2 py-xl text-center text-on-surface-variant">No savings goals created yet. Use the form on the left!</div>';
+                return;
+            }
+
+            grid.innerHTML = goals.map(goal => {
+                const percent = goal.target > 0 ? Math.min(100, (goal.saved / goal.target) * 100) : 0;
+                
+                // Track style (peach-accent container track) and fill (success-green, i.e., secondary/006c49)
+                const isCompleted = percent >= 100;
+                const progressFillColor = isCompleted ? 'bg-secondary' : 'bg-secondary';
+                const statusLabel = isCompleted ? 'Goal Reached!' : `${window.utils.formatCurrency(goal.target - goal.saved)} left`;
+
+                return `
+                    <div class="bg-surface-container-lowest rounded-xl p-lg soft-shadow flex flex-col gap-md hover-lift">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h3 class="text-body-lg font-bold text-on-surface">${goal.title}</h3>
+                                <span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">${goal.category || 'General'}</span>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                                <span class="material-symbols-outlined text-[18px]">savings</span>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-between items-end mt-sm">
+                            <div class="text-headline-md font-headline-md text-on-background">
+                                ${window.utils.formatCurrency(goal.saved)} 
+                                <span class="text-label-sm font-label-sm text-on-surface-variant font-normal">/ ${window.utils.formatCurrency(goal.target)}</span>
+                            </div>
+                            <span class="text-label-sm font-label-sm text-secondary font-semibold">${statusLabel}</span>
+                        </div>
+
+                        <!-- Progress Bar (Primary Peach track, Success Green fill) -->
+                        <div class="w-full bg-primary-container h-2 rounded-full overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-700 ${progressFillColor}" style="width: ${percent}%"></div>
+                        </div>
+
+                        <div class="mt-auto pt-sm flex justify-between items-center">
+                            <span class="text-label-sm font-label-sm text-on-surface-variant">${percent.toFixed(0)}% saved</span>
+                            ${!isCompleted ? `
+                                <button onclick="openFundGoalModal('${goal.id}', '${goal.title.replace(/'/g, "\\'")}', ${goal.target - goal.saved})" class="text-label-md font-label-md text-primary hover:underline font-semibold flex items-center gap-xs">
+                                    Allocate Funds
+                                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                                </button>
+                            ` : `
+                                <span class="text-label-md font-label-md text-secondary font-semibold flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-[16px]">check_circle</span> Completed
+                                </span>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Fund Goal Modal handlers
+        function openFundGoalModal(goalId, goalTitle, amountLeft) {
+            const poolBalance = window.store.getBalance();
+            const inputAmount = document.getElementById('fund-amount');
+            
+            document.getElementById('fund-goal-id').value = goalId;
+            document.getElementById('fund-goal-info').innerHTML = `
+                Transfer money from available pool balance (<strong class="text-on-surface font-semibold">${window.utils.formatCurrency(poolBalance)}</strong>) 
+                to support "<strong class="text-on-surface font-semibold">${goalTitle}</strong>". 
+                You need <strong class="text-on-surface font-semibold">${window.utils.formatCurrency(amountLeft)}</strong> to finish.
+            `;
+            
+            // Limit max value of input
+            inputAmount.max = Math.min(poolBalance, amountLeft);
+            inputAmount.value = Math.min(poolBalance, amountLeft).toFixed(2);
+
+            document.getElementById('fund-goal-modal').classList.remove('hidden');
+        }
+
+        function closeFundGoalModal() {
+            document.getElementById('fund-goal-modal').classList.add('hidden');
+            document.getElementById('fund-goal-form').reset();
+        }
+
+        // Handle Fund Goal submission
+        document.getElementById('fund-goal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const goalId = document.getElementById('fund-goal-id').value;
+            const amount = document.getElementById('fund-amount').value;
+            
+            const success = window.store.allocateFundsToGoal(goalId, amount);
+            if (success) {
+                closeFundGoalModal();
+                renderGoals();
+            } else {
+                alert('Failed to allocate funds. Check that pool balance is sufficient and goal is not exceeded.');
+            }
+        });
+
+        // Create Goal submission
+        document.getElementById('create-goal-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('goal-title').value;
+            const target = document.getElementById('goal-target').value;
+
+            const success = window.store.addSavingsGoal(title, target);
+            if (success) {
+                document.getElementById('create-goal-form').reset();
+                renderGoals();
+            } else {
+                alert('Failed to create goal.');
+            }
+        });
+
+        // Initialize Page
+        window.addEventListener('load', renderGoals);
+        window.addEventListener('storage', renderGoals);
+    </script>
+</body>
+</html>
