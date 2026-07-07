@@ -8,7 +8,160 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 class KeurguiFinanceStore {
     constructor() {
+        this._autoContributionPromise = null;
+        this._processingAutoContributions = false;
         this._setupRealtime();
+        this._setupAutoContributionScheduler();
+    }
+
+    // ─── Auto Contribution Scheduling ─────────────────────────────────
+
+    _localDateString(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+    }
+
+    _firstOfNextMonth(dateStr) {
+        const [y, m] = dateStr.split('-').map(Number);
+        const next = new Date(y, m, 1);
+        return this._localDateString(next);
+    }
+
+    async _ensureAutoContributions() {
+        if (this._processingAutoContributions) return;
+        if (!this._autoContributionPromise) {
+            this._autoContributionPromise = this._runAutoContributions();
+        }
+        await this._autoContributionPromise;
+    }
+
+    async _runAutoContributions() {
+        this._processingAutoContributions = true;
+        try {
+            const { data: settings, error: settingsError } = await db.from('settings')
+                .select('next_auto_contribution_date')
+                .eq('id', 1)
+                .single();
+            if (settingsError || !settings?.next_auto_contribution_date) {
+                console.error('processAutoContributions settings error:', settingsError);
+                return;
+            }
+
+            let nextDate = settings.next_auto_contribution_date;
+            const today = this._localDateString();
+
+            while (nextDate <= today) {
+                const { data: members, error: membersError } = await db.from('members').select('*');
+                if (membersError || !members?.length) {
+                    console.error('processAutoContributions members error:', membersError);
+                    break;
+                }
+
+                for (const member of members) {
+                    await db.from('members').update({ contributed: 0 }).eq('id', member.id);
+                }
+
+                let monthApplied = true;
+                for (const member of members) {
+                    const target = parseFloat(member.target);
+                    if (target > 0) {
+                        const contributed = await this._applyContribution(
+                            target,
+                            member.id,
+                            `${member.name}'s Auto Contribution`
+                        );
+                        if (!contributed) {
+                            monthApplied = false;
+                            break;
+                        }
+                    }
+                }
+                if (!monthApplied) break;
+
+                nextDate = this._firstOfNextMonth(nextDate);
+                const { error: dateError } = await db.from('settings')
+                    .update({ next_auto_contribution_date: nextDate })
+                    .eq('id', 1);
+                if (dateError) {
+                    console.error('processAutoContributions date update error:', dateError);
+                    break;
+                }
+            }
+        } finally {
+            this._processingAutoContributions = false;
+        }
+    }
+
+    async _applyContribution(amount, memberId, title) {
+        const parsedAmount = parseFloat(amount);
+        if (isNaN(parsedAmount) || parsedAmount <= 0) return false;
+
+        const { data: member, error: memberError } = await db.from('members')
+            .select('*')
+            .eq('id', memberId)
+            .single();
+        if (memberError || !member) {
+            console.error('applyContribution member error:', memberError);
+            return false;
+        }
+
+        const { error: txError } = await db.from('transactions').insert({
+            id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            title: title || `${member.name}'s Contribution`,
+            amount: parsedAmount,
+            type: 'contribution',
+            purchaser: memberId,
+            category: 'contribution',
+            status: 'Settled'
+        });
+        if (txError) {
+            console.error('applyContribution tx error:', txError);
+            return false;
+        }
+
+        const { error: memError } = await db.from('members')
+            .update({ contributed: parseFloat(member.contributed) + parsedAmount })
+            .eq('id', memberId);
+        if (memError) {
+            console.error('applyContribution member update error:', memError);
+            return false;
+        }
+
+        const { data: balanceRow, error: balanceReadError } = await db.from('settings')
+            .select('balance')
+            .eq('id', 1)
+            .single();
+        if (balanceReadError) {
+            console.error('applyContribution balance read error:', balanceReadError);
+            return false;
+        }
+
+        const { error: balError } = await db.from('settings')
+            .update({ balance: parseFloat(balanceRow.balance) + parsedAmount })
+            .eq('id', 1);
+        if (balError) {
+            console.error('applyContribution balance error:', balError);
+            return false;
+        }
+
+        return true;
+    }
+
+    _setupAutoContributionScheduler() {
+        const scheduleNext = () => {
+            const now = new Date();
+            const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+            const delay = midnight.getTime() - now.getTime();
+            this._midnightTimer = setTimeout(async () => {
+                this._autoContributionPromise = null;
+                await this._ensureAutoContributions();
+                this._broadcast();
+                scheduleNext();
+            }, delay);
+        };
+        scheduleNext();
     }
 
     // ─── Realtime Subscriptions ───────────────────────────────────────
@@ -32,12 +185,14 @@ class KeurguiFinanceStore {
     // ─── Read Operations ──────────────────────────────────────────────
 
     async getBalance() {
+        await this._ensureAutoContributions();
         const { data, error } = await db.from('settings').select('balance').eq('id', 1).single();
         if (error) { console.error('getBalance error:', error); return 0; }
         return parseFloat(data.balance);
     }
 
     async getMembers() {
+        await this._ensureAutoContributions();
         const { data, error } = await db.from('members').select('*');
         if (error) { console.error('getMembers error:', error); return []; }
         return data.map(m => ({
@@ -48,6 +203,7 @@ class KeurguiFinanceStore {
     }
 
     async getTransactions() {
+        await this._ensureAutoContributions();
         const { data, error } = await db.from('transactions').select('*').order('date', { ascending: false });
         if (error) { console.error('getTransactions error:', error); return []; }
         return data.map(tx => ({
@@ -57,6 +213,7 @@ class KeurguiFinanceStore {
     }
 
     async getGoals() {
+        await this._ensureAutoContributions();
         const { data, error } = await db.from('goals').select('*');
         if (error) { console.error('getGoals error:', error); return []; }
         return data.map(g => ({
@@ -67,6 +224,7 @@ class KeurguiFinanceStore {
     }
 
     async getSettings() {
+        await this._ensureAutoContributions();
         const { data, error } = await db.from('settings').select('*').eq('id', 1).single();
         if (error) { console.error('getSettings error:', error); return {}; }
         return {
@@ -79,6 +237,7 @@ class KeurguiFinanceStore {
     // ─── Write Operations ─────────────────────────────────────────────
 
     async addExpense(title, amount, purchaserId, category = 'other') {
+        await this._ensureAutoContributions();
         const parsedAmount = parseFloat(amount);
         if (isNaN(parsedAmount) || parsedAmount <= 0) return false;
 
@@ -104,42 +263,12 @@ class KeurguiFinanceStore {
     }
 
     async addContribution(amount, memberId, title = '') {
-        const parsedAmount = parseFloat(amount);
-        if (isNaN(parsedAmount) || parsedAmount <= 0) return false;
-
-        const members = await this.getMembers();
-        const member = members.find(m => m.id === memberId);
-        if (!member) return false;
-
-        // Create transaction
-        const { error: txError } = await db.from('transactions').insert({
-            id: 'tx-' + Date.now(),
-            title: title || `${member.name}'s Contribution`,
-            amount: parsedAmount,
-            type: 'contribution',
-            purchaser: memberId,
-            category: 'contribution',
-            status: 'Settled'
-        });
-        if (txError) { console.error('addContribution tx error:', txError); return false; }
-
-        // Update member's contribution progress
-        const { error: memError } = await db.from('members')
-            .update({ contributed: member.contributed + parsedAmount })
-            .eq('id', memberId);
-        if (memError) { console.error('addContribution member error:', memError); return false; }
-
-        // Increase main balance
-        const currentBalance = await this.getBalance();
-        const { error: balError } = await db.from('settings')
-            .update({ balance: currentBalance + parsedAmount })
-            .eq('id', 1);
-        if (balError) { console.error('addContribution balance error:', balError); return false; }
-
-        return true;
+        await this._ensureAutoContributions();
+        return this._applyContribution(amount, memberId, title);
     }
 
     async addSavingsGoal(title, targetAmount) {
+        await this._ensureAutoContributions();
         const parsedTarget = parseFloat(targetAmount);
         if (isNaN(parsedTarget) || parsedTarget <= 0 || !title) return false;
 
@@ -156,6 +285,7 @@ class KeurguiFinanceStore {
     }
 
     async allocateFundsToGoal(goalId, amount) {
+        await this._ensureAutoContributions();
         const parsedAmount = parseFloat(amount);
         const currentBalance = await this.getBalance();
         if (isNaN(parsedAmount) || parsedAmount <= 0 || parsedAmount > currentBalance) return false;
@@ -196,6 +326,7 @@ class KeurguiFinanceStore {
     }
 
     async updateContributionSettings(monthlyAmount) {
+        await this._ensureAutoContributions();
         const parsedAmount = parseFloat(monthlyAmount);
         if (isNaN(parsedAmount) || parsedAmount <= 0) return false;
 
